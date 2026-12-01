@@ -175,7 +175,7 @@ a{color:inherit}
 .thor{position:absolute;top:0;left:0;width:100%;height:64px}
 .pair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(14px,3vw,36px);align-items:center}
 .pcard{background:linear-gradient(180deg,#fffaf0,#f8ecd4);border:1px solid var(--line);border-radius:22px;padding:clamp(28px,4vw,44px) 22px;text-align:center;box-shadow:0 20px 40px rgba(120,80,30,.12);height:100%;display:flex;flex-direction:column;justify-content:center}
-.por{display:block;width:116px;height:116px;border-radius:50%;object-fit:cover;margin:0 auto 16px;border:3px solid #fffaf0;box-shadow:0 0 0 2px var(--gold),0 12px 26px rgba(40,30,10,.25)}
+.por{display:block;width:min(230px,72%);height:auto;aspect-ratio:3/4;object-fit:cover;object-position:center top;margin:0 auto 20px;border-radius:50% 50% 12px 12px/34% 34% 12px 12px;border:3px solid #e9c46a;box-shadow:0 0 0 6px #fffaf0,0 0 0 7.5px #c9973a,0 16px 34px rgba(40,10,5,.35)}
 .pname{font:600 clamp(30px,3.6vw,40px)/1.1 "Cormorant Garamond",serif;margin-top:12px;color:var(--name)}
 .hon{display:block;font:italic 500 20px "Cormorant Garamond",serif;color:var(--soft)}
 .qual{font:13px Marcellus,serif;letter-spacing:.14em;color:var(--gold-d);margin-top:8px}
@@ -845,7 +845,7 @@ safe(() => {
 });
 
 safe(() => {
-  const card = (p, role) => (p.photo ? '<img class="por" src="' + esc(p.photo) + '" alt="' + esc(p.full) + '" width="116" height="116">' : "") + '<p class="lbl">' + role + '</p><p class="pname"><span class="hon">' + esc(p.hon) + "</span>" + esc(p.full) + '</p><p class="qual">' + esc(p.qual) + '</p><div class="orn">◆</div><p class="of">' + esc(p.rel) + '</p><p class="par">' + esc(p.parents[0]) + "<em>&amp;</em>" + esc(p.parents[1]) + '</p><p class="place">' + esc(p.place) + "</p>";
+  const card = (p, role) => (p.photo ? '<img class="por" src="' + esc(p.photo) + '" alt="' + esc(p.full) + '" width="600" height="800">' : "") + '<p class="lbl">' + role + '</p><p class="pname"><span class="hon">' + esc(p.hon) + "</span>" + esc(p.full) + '</p><p class="qual">' + esc(p.qual) + '</p><div class="orn">◆</div><p class="of">' + esc(p.rel) + '</p><p class="par">' + esc(p.parents[0]) + "<em>&amp;</em>" + esc(p.parents[1]) + '</p><p class="place">' + esc(p.place) + "</p>";
   $("#gCard").innerHTML = card(g, "The groom");
   $("#bCard").innerHTML = card(b, "The bride");
 });
